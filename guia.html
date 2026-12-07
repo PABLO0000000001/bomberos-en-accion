@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="logo_160.png"><title>Guía técnica · Bomberos en Acción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: manual de entrenamiento claro y práctico, como un cuaderno de cámara del equipo.
+   IDEA: cada plano es un recorte real de una misma escena, como mirar por el visor.
+   PICTURE: ilustración detallada de un bombero frente a la estación, recortada y reiluminada en cada tarjeta.
+   COLOUR and TYPE: azul marino y blanco, rojo bombero de acento; Montserrat cursiva negra + Inter.
+   LAYOUT: cabecera, menú de categorías fijo, secciones con rejilla de tarjetas: nombre, ilustración, descripción. */
+:root{color-scheme:light dark;--bg:light-dark(#F3F4F8,#0A0F26);--card:light-dark(#FFFFFF,#131A3A);--ink:light-dark(#121734,#EEF0F8);--mut:light-dark(#4D546B,#A9B0CA);--line:light-dark(#DADDE7,#26305A);--red:#D7192A;--navy:#14215E;--yel:#FFC72C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA8DC"/><stop offset=".7" stop-color="#BFDDF5"/><stop offset="1" stop-color="#E8F1F8"/></linearGradient>
+<linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7AFB9"/><stop offset="1" stop-color="#7E8794"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EADF"/><stop offset="1" stop-color="#D9CFBF"/></linearGradient>
+<linearGradient id="gDoor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D63A32"/><stop offset="1" stop-color="#A51F1A"/></linearGradient>
+<linearGradient id="gTruck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E53935"/><stop offset="1" stop-color="#9E1B17"/></linearGradient>
+<linearGradient id="gTan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9853F"/><stop offset=".35" stop-color="#D2AE63"/><stop offset=".7" stop-color="#C9A257"/><stop offset="1" stop-color="#94723A"/></linearGradient>
+<linearGradient id="gCoat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A47F3B"/><stop offset=".3" stop-color="#D6B26A"/><stop offset=".6" stop-color="#CFA95E"/><stop offset="1" stop-color="#8E6C34"/></linearGradient>
+<radialGradient id="gSkin" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#F3C6A2"/><stop offset=".65" stop-color="#E2A77F"/><stop offset="1" stop-color="#C98763"/></radialGradient>
+<radialGradient id="gHelm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF6B5E"/><stop offset=".45" stop-color="#D32F2F"/><stop offset="1" stop-color="#8E1414"/></radialGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5E3A3"/><stop offset=".5" stop-color="#C9A13A"/><stop offset="1" stop-color="#7A5E1A"/></linearGradient>
+<linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD3F7"/><stop offset="1" stop-color="#2A4A7A"/></linearGradient>
+<linearGradient id="gRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4FF6A"/><stop offset=".38" stop-color="#C8E03A"/><stop offset=".4" stop-color="#E8ECEF"/><stop offset=".6" stop-color="#C9CED3"/><stop offset=".62" stop-color="#C8E03A"/><stop offset="1" stop-color="#E4FF6A"/></linearGradient>
+<filter id="fRim" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+<filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="fSoft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="fWhite"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+<filter id="fGlow" x="-20%" y="-20%" width="140%" height="140%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .8  0 0 0 1 0"/><feMorphology operator="dilate" radius="2.2"/><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="fSilu"><feComponentTransfer><feFuncR type="linear" slope=".28"/><feFuncG type="linear" slope=".28"/><feFuncB type="linear" slope=".32"/></feComponentTransfer></filter>
+
+<path id="cabeza" d="M66 38 Q66 4 100 2 Q134 4 134 38 Z M50 38 A50 9 0 1 0 150 38 A50 9 0 1 0 50 38 Z M70 64 A30 34 0 1 0 130 64 A30 34 0 1 0 70 64 Z M64 66 A5 8 0 1 0 74 66 A5 8 0 1 0 64 66 Z M126 66 A5 8 0 1 0 136 66 A5 8 0 1 0 126 66 Z M89 90 H111 V110 H89 Z"/>
+
+<clipPath id="lidL"><ellipse cx="71.11" cy="85.45" rx="10.16" ry="7.42"/></clipPath><clipPath id="lidR"><ellipse cx="106.82" cy="83.81" rx="9.61" ry="7.42"/></clipPath>
+<path id="rostroOut" d="M66 38 Q66 4 100 2 Q134 4 134 38 M71 60 Q72 97 100 97 Q128 97 129 60"/>
+<g id="fondo">
+  <rect width="4000" height="1520" fill="url(#gSky)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="700" cy="420" rx="240" ry="60"/><ellipse cx="860" cy="390" rx="160" ry="70"/><ellipse cx="2900" cy="300" rx="280" ry="70"/><ellipse cx="3080" cy="270" rx="170" ry="80"/><ellipse cx="1800" cy="560" rx="200" ry="45"/></g>
+  <path d="M0 1260 Q400 1080 800 1220 T1600 1180 T2400 1230 T3200 1150 T4000 1240 V1520 H0Z" fill="#7FA88A"/>
+  <path d="M0 1380 Q500 1250 1000 1360 T2000 1330 T3000 1370 T4000 1320 V1520 H0Z" fill="#5E8F6A"/>
+  <g fill="#8A97AD"><rect x="120" y="1250" width="120" height="270"/><rect x="260" y="1190" width="90" height="330"/><rect x="370" y="1300" width="160" height="220"/><rect x="1300" y="1280" width="110" height="240"/><rect x="1430" y="1220" width="80" height="300"/></g>
+  <g fill="#B9C3D3"><rect x="140" y="1280" width="20" height="20"/><rect x="190" y="1280" width="20" height="20"/><rect x="140" y="1330" width="20" height="20"/><rect x="280" y="1220" width="16" height="20"/><rect x="315" y="1220" width="16" height="20"/><rect x="280" y="1270" width="16" height="20"/><rect x="1450" y="1250" width="16" height="20"/><rect x="1480" y="1250" width="16" height="20"/></g>
+  <rect y="1500" width="4000" height="750" fill="url(#gGround)"/>
+  <rect y="1500" width="1700" height="120" fill="#6E9E5E"/>
+  <rect y="1985" width="4000" height="16" fill="#C5CBD3"/>
+  <g stroke="#E8EDF2" stroke-width="14" stroke-dasharray="120 90"><line x1="0" y1="2140" x2="4000" y2="2140"/></g>
+  <g><rect x="1080" y="1260" width="44" height="280" fill="#6B4A2E"/><circle cx="1100" cy="1200" r="150" fill="#3E7D4A"/><circle cx="1010" cy="1260" r="110" fill="#4A8C55"/><circle cx="1200" cy="1250" r="115" fill="#36703F"/><circle cx="1100" cy="1120" r="100" fill="#4F9A5B"/></g>
+  <g><rect x="560" y="1300" width="36" height="240" fill="#6B4A2E"/><circle cx="578" cy="1260" r="120" fill="#46874F"/><circle cx="500" cy="1310" r="85" fill="#3B7745"/><circle cx="660" cy="1300" r="90" fill="#4F9A5B"/></g>
+  <g transform="translate(-560 0)">
+    <rect x="2260" y="1020" width="1300" height="980" fill="url(#gWall)"/>
+    <rect x="2230" y="985" width="1360" height="60" fill="#8B1E1E"/>
+    <rect x="2560" y="1060" width="700" height="96" rx="8" fill="#14215E"/>
+    <text x="2910" y="1124" fill="#fff" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="52" text-anchor="middle" letter-spacing="4">ESTACIÓN DE BOMBEROS</text>
+    <g fill="#9CC3E6" stroke="#B9AE9C" stroke-width="6"><rect x="2330" y="1190" width="160" height="80"/><rect x="2540" y="1190" width="160" height="80"/><rect x="2750" y="1190" width="160" height="80"/><rect x="2960" y="1190" width="160" height="80"/><rect x="3170" y="1190" width="160" height="80"/><rect x="3380" y="1190" width="140" height="80"/></g>
+    <g><rect x="2320" y="1310" width="340" height="690" fill="url(#gDoor)"/><rect x="2730" y="1310" width="340" height="690" fill="url(#gDoor)"/><rect x="3140" y="1310" width="340" height="690" fill="url(#gDoor)"/></g>
+    <g stroke="#8A1714" stroke-width="5"><path d="M2320 1400H2660M2320 1490H2660M2320 1580H2660M2320 1670H2660M2320 1760H2660M2320 1850H2660M2320 1940H2660"/><path d="M2730 1400H3070M2730 1490H3070M2730 1580H3070M2730 1670H3070M2730 1760H3070M2730 1850H3070M2730 1940H3070"/><path d="M3140 1400H3480M3140 1490H3480M3140 1580H3480M3140 1670H3480M3140 1760H3480M3140 1850H3480M3140 1940H3480"/></g>
+    <g fill="#BFE0F7" opacity=".8"><rect x="2345" y="1415" width="60" height="55"/><rect x="2425" y="1415" width="60" height="55"/><rect x="2505" y="1415" width="60" height="55"/><rect x="2585" y="1415" width="60" height="55"/><rect x="2755" y="1415" width="60" height="55"/><rect x="2835" y="1415" width="60" height="55"/><rect x="2915" y="1415" width="60" height="55"/><rect x="2995" y="1415" width="60" height="55"/></g>
+    <circle cx="2700" cy="1300" r="22" fill="#F7D046"/><circle cx="3110" cy="1300" r="22" fill="#F7D046"/>
+  </g>
+  <g>
+    <ellipse cx="3460" cy="2010" rx="520" ry="26" fill="rgba(0,0,0,.25)"/>
+    <rect x="2980" y="1590" width="980" height="360" rx="20" fill="url(#gTruck)"/>
+    <rect x="2980" y="1820" width="980" height="22" fill="#F2F2F2"/>
+    <rect x="2980" y="1848" width="980" height="10" fill="#F7D046"/>
+    <path d="M3700 1590 L3880 1590 Q3950 1600 3960 1680 L3960 1720 L3700 1720Z" fill="#B71C1C"/>
+    <path d="M3720 1610 L3870 1610 Q3930 1620 3940 1690 L3720 1690Z" fill="url(#gLens)"/>
+    <rect x="3010" y="1540" width="640" height="30" rx="6" fill="#C9CED3"/>
+    <g stroke="#9AA0A8" stroke-width="8"><path d="M3030 1540V1570M3110 1540V1570M3190 1540V1570M3270 1540V1570M3350 1540V1570M3430 1540V1570M3510 1540V1570M3590 1540V1570"/></g>
+    <rect x="3720" y="1560" width="200" height="30" rx="8" fill="#E53935"/><rect x="3740" y="1566" width="70" height="18" rx="4" fill="#FF8A80"/><rect x="3830" y="1566" width="70" height="18" rx="4" fill="#82B1FF"/>
+    <g fill="#B71C1C" stroke="#7F1210" stroke-width="4"><rect x="3020" y="1620" width="150" height="180" rx="6"/><rect x="3190" y="1620" width="150" height="180" rx="6"/><rect x="3360" y="1620" width="150" height="180" rx="6"/><rect x="3530" y="1620" width="150" height="180" rx="6"/></g>
+    <g><circle cx="3160" cy="1960" r="70" fill="#1C1C1C"/><circle cx="3160" cy="1960" r="32" fill="#9AA0A8"/><circle cx="3780" cy="1960" r="70" fill="#1C1C1C"/><circle cx="3780" cy="1960" r="32" fill="#9AA0A8"/></g>
+  </g>
+  <g><path d="M1760 2010 L1790 1920 L1820 2010Z" fill="#F57C00"/><rect x="1770" y="1955" width="40" height="12" fill="#fff"/><rect x="1745" y="2005" width="90" height="12" fill="#E65100"/></g>
+  <g><path d="M2280 2010 L2310 1920 L2340 2010Z" fill="#F57C00"/><rect x="2290" y="1955" width="40" height="12" fill="#fff"/><rect x="2265" y="2005" width="90" height="12" fill="#E65100"/></g>
+  <path d="M1940 2000 C2050 2030 2400 2040 2700 2020 S3000 1990 3020 1900" stroke="#C9A227" stroke-width="12" fill="none"/>
+  <ellipse cx="2000" cy="2002" rx="120" ry="14" fill="rgba(0,0,0,.28)"/>
+</g>
+
+<g id="agua">
+  <g fill="none" stroke-linecap="round">
+    <path d="M31 210 Q-40 160 -125 205" stroke="#D8F0FF" stroke-width="7" opacity=".9"/>
+    <path d="M31 210 Q-30 168 -110 222" stroke="#A9DBFF" stroke-width="4" opacity=".85"/>
+    <path d="M31 210 Q-50 150 -135 190" stroke="#EAF7FF" stroke-width="3" opacity=".75"/>
+  </g>
+  <g fill="#CFEAFF"><circle cx="-60" cy="178" r="3"/><circle cx="-85" cy="190" r="2.5"/><circle cx="-40" cy="200" r="2"/><circle cx="-120" cy="222" r="3"/><circle cx="-100" cy="232" r="2.5"/><circle cx="-140" cy="210" r="2"/></g>
+</g>
+
+<g id="bombero"><g><animateTransform attributeName="transform" type="rotate" values="-0.35 100 452;0.35 100 452;-0.35 100 452" dur="7s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -0.6;0 0" dur="4.5s" repeatCount="indefinite"/><image href="bombero3d.png" x="-35.2" y="-1.9" width="270.6" height="454.1" preserveAspectRatio="none"/><g clip-path="url(#lidL)"><ellipse cx="71.11" cy="64.43" rx="15.25" ry="12.61" fill="#D2916F" stroke="#3A2015" stroke-width="1.1"><animate attributeName="cy" values="64.43;64.43;80.26;64.43;64.43;80.26;64.43" keyTimes="0;.86;.9;.94;.95;.97;1" dur="5.2s" repeatCount="indefinite"/></ellipse></g><g clip-path="url(#lidR)"><ellipse cx="106.82" cy="62.78" rx="14.42" ry="12.61" fill="#D2916F" stroke="#3A2015" stroke-width="1.1"><animate attributeName="cy" values="62.78;62.78;78.61;62.78;62.78;78.61;62.78" keyTimes="0;.86;.9;.94;.95;.97;1" dur="5.2s" repeatCount="indefinite"/></ellipse></g></g></g></g>
+
+<g id="mundo"><use href="#fondo"/><use href="#bombero" transform="translate(1900,1550)"/></g>
+
+<g id="cenital">
+  <rect width="320" height="180" fill="#9AA3AE"/>
+  <g stroke="#B8C0CA" stroke-width="2"><path d="M0 40H320M0 90H320M0 140H320"/></g>
+  <ellipse cx="166" cy="96" rx="56" ry="30" fill="rgba(0,0,0,.18)"/>
+  <path d="M60 150 Q110 120 132 104" stroke="#C9A227" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="160" cy="90" rx="52" ry="22" fill="#8A6A3E"/>
+  <path d="M112 88 Q118 70 134 72 L140 100 Q120 104 112 88Z" fill="#8A6A3E"/>
+  <path d="M208 88 Q204 70 188 72 L182 100 Q200 104 208 88Z" fill="#8A6A3E"/>
+  <rect x="122" y="96" width="16" height="9" rx="3" fill="url(#gMetal)" transform="rotate(-30 130 100)"/>
+  <ellipse cx="160" cy="90" rx="30" ry="27" fill="#1A1A1A"/>
+  <circle cx="160" cy="90" r="20" fill="#2E2E2E"/>
+  <path d="M160 70 V110 M140 90 H180" stroke="#111" stroke-width="1.5" opacity=".6"/>
+  <circle cx="160" cy="90" r="20" fill="none" stroke="#F2D43A" stroke-width="3"/>
+  <path d="M154 66 H166 V74 L160 78 L154 74Z" fill="#F2E6C9"/>
+</g>
+</defs>
+</svg>
+
+<style>
+.top{background:var(--navy);color:#fff;border-bottom:6px solid var(--red)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.back{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);padding:10px 16px;border-radius:999px;min-height:44px;margin-bottom:18px}
+.back:hover{background:rgba(255,255,255,.22)}
+.top h1{font-size:clamp(34px,5vw,54px);font-weight:900;font-style:italic}
+.top p{color:#C9D0EA;max-width:60ch;margin:12px 0 0}
+.hero{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;aspect-ratio:16/9;background:#1a2a4a}
+.hero svg{width:100%;height:100%;display:block}
+.vf{position:absolute;inset:10%;border:2px solid rgba(255,255,255,.85);pointer-events:none}
+.vf::before,.vf::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.85);border-radius:50%}
+.vlabel{position:absolute;left:12%;top:12%;font:700 12px Montserrat,sans-serif;color:#fff;background:var(--red);padding:3px 8px;border-radius:3px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px}
+nav a:hover{background:var(--line)}
+.pj{transform-box:fill-box;transform-origin:50% 100%}
+.card:hover .pj,.hero:hover .pj,.sim:hover .pj{animation:hop 1.8s cubic-bezier(.45,0,.25,1)}
+@keyframes hop{0%{translate:0 0;rotate:0deg}35%{translate:0 -1.2%;rotate:-.6deg}70%{translate:0 0;rotate:.3deg}100%{translate:0 0;rotate:0deg}}
+.card .ill{transition:transform .35s}.card:hover .ill{transform:scale(1.005)}
+.card{transition:box-shadow .5s,transform .5s}.card:hover{box-shadow:0 10px 24px rgba(20,33,94,.14);transform:translateY(-1px)}
+.top{position:relative;overflow:hidden}.top .wrap{position:relative;z-index:1}
+.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:85%;opacity:.32;pointer-events:none}
+.cloud{animation:drift 60s linear infinite}.cloud.b{animation-duration:85s;animation-delay:-30s}
+@keyframes drift{from{translate:-20% 0}to{translate:120% 0}}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}}
+</style>
+<header class="top band"><svg class="land" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F8FD8"/><stop offset="1" stop-color="#3A57B0"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E6DC4"/><stop offset="1" stop-color="#22357F"/></linearGradient></defs>
+  <g class="cloud" fill="#9FB6EE"><ellipse cx="200" cy="70" rx="90" ry="18"/><ellipse cx="250" cy="58" rx="60" ry="20"/></g>
+  <g class="cloud b" fill="#9FB6EE"><ellipse cx="900" cy="50" rx="110" ry="16"/><ellipse cx="960" cy="40" rx="60" ry="18"/></g>
+  <path d="M0 300 Q160 250 320 280 T640 260 T960 285 T1280 255 T1600 280 V400 H0Z" fill="#3E5BB8"/>
+  <g transform="translate(-360 -40) scale(1.1)"><path d="M520 400 L520 330 Q600 300 660 240 Q720 170 800 140 Q860 120 900 135 Q960 160 1010 220 Q1060 280 1140 320 L1200 400 Z" fill="url(#lg1)"/>
+  <g fill="#5C7CD0"><circle cx="760" cy="168" r="18"/><circle cx="790" cy="152" r="20"/><circle cx="825" cy="140" r="18"/><circle cx="860" cy="134" r="20"/><circle cx="893" cy="140" r="18"/><circle cx="925" cy="158" r="19"/><circle cx="955" cy="180" r="17"/><circle cx="700" cy="210" r="18"/><circle cx="730" cy="190" r="17"/><circle cx="985" cy="205" r="18"/><circle cx="1015" cy="230" r="17"/><circle cx="670" cy="240" r="17"/></g>
+  </g><path d="M0 400 V340 Q200 300 420 330 Q600 350 780 320 Q980 290 1180 330 Q1400 360 1600 320 V400Z" fill="url(#lg2)"/>
+  <g fill="#1E2E6E"><rect x="140" y="335" width="40" height="65"/><rect x="190" y="320" width="30" height="80"/><rect x="230" y="345" width="50" height="55"/><rect x="1280" y="330" width="36" height="70"/><rect x="1325" y="315" width="28" height="85"/><rect x="1360" y="340" width="48" height="60"/><rect x="560" y="350" width="34" height="50"/><rect x="1060" y="345" width="40" height="55"/></g>
+  <g fill="#FFD34D" opacity=".8"><rect x="150" y="350" width="5" height="5"/><rect x="200" y="335" width="5" height="5"/><rect x="245" y="360" width="5" height="5"/><rect x="1290" y="345" width="5" height="5"/><rect x="1335" y="330" width="5" height="5"/><rect x="1375" y="355" width="5" height="5"/><rect x="570" y="365" width="5" height="5"/><rect x="1075" y="360" width="5" height="5"/></g>
+  <text x="586" y="70" fill="#B9C9F2" font-family="Montserrat,Arial" font-weight="700" font-size="16" text-anchor="middle" letter-spacing="3">CERRO BOMBOLÍ</text>
+</svg><div class="wrap">
+  <div>
+    <a class="back" href="index.html">← Volver a la propuesta</a>
+    <h1>Guía técnica</h1>
+    <p>Fotografía y video para el equipo de «Bomberos en Acción»: exposición, luz, distancia, planos, ángulos, composición y movimientos de cámara, con ejemplos ilustrados de una misma escena.</p>
+  </div>
+  <div class="hero" id="ghero" aria-label="Animación: el bombero profesor, reportajes y entrevistas">
+<style>
+.gs{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}.gs.on{opacity:1}
+.gs svg{position:absolute;inset:0;width:100%;height:100%}
+.gcap{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:linear-gradient(transparent,rgba(10,15,40,.85));color:#fff;font:800 italic 18px Montserrat,sans-serif}
+.gcap small{display:block;font:600 12px Inter,sans-serif;color:#FFD34D;letter-spacing:.5px;font-style:normal}
+.gdots{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:3}
+.gdots button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;padding:0}
+.gdots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6}
+.gdots button[aria-pressed=true]{background:rgba(215,25,42,.9)}.gdots button[aria-pressed=true]::after{opacity:1}
+.chalk{stroke-dasharray:1400;stroke-dashoffset:1400}.gs.on .chalk{animation:chalk 2.2s ease-out forwards}.gs.on .chalk.c2{animation-delay:.9s}.gs.on .chalk.c3{animation-delay:1.7s}.gs.on .chalk.c4{animation-delay:2.4s}
+@keyframes chalk{to{stroke-dashoffset:0}}
+.ctext{opacity:0}.gs.on .ctext{animation:fadeIn .6s ease-out forwards}.gs.on .ctext.t2{animation-delay:1s}.gs.on .ctext.t3{animation-delay:1.8s}.gs.on .ctext.t4{animation-delay:2.5s}
+.bub{opacity:0;transform-box:fill-box;transform-origin:20% 100%}.gs.on .bub{animation:bubIn .5s cubic-bezier(.3,1.4,.6,1) .5s forwards}
+@keyframes bubIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.stick{transform-box:view-box;transform-origin:1190px 585px;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+.prof{transform-box:fill-box;transform-origin:50% 100%;animation:breathe2 4s ease-in-out infinite}
+@keyframes breathe2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.flash{opacity:0;animation:flash 3.2s ease-out infinite}@keyframes flash{0%,88%{opacity:0}90%{opacity:.85}100%{opacity:0}}
+.recd{animation:bk2 1s steps(2) infinite}@keyframes bk2{50%{opacity:.2}}
+.say{opacity:0}.gs.on .say.a{animation:sayA 6s ease infinite}.gs.on .say.b{animation:sayB 6s ease infinite}
+@keyframes sayA{0%,4%{opacity:0;transform:translateY(8px)}10%,44%{opacity:1;transform:none}50%,100%{opacity:0}}
+@keyframes sayB{0%,50%{opacity:0;transform:translateY(8px)}56%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+.mth{transform-box:fill-box;transform-origin:50% 0}.gs.on .mth{animation:mth2 6s steps(1) infinite}
+@keyframes mth2{0%,50%{transform:scaleY(.3)}52%{transform:scaleY(1)}55%{transform:scaleY(.3)}58%{transform:scaleY(1)}61%{transform:scaleY(.4)}64%{transform:scaleY(1)}68%{transform:scaleY(.3)}72%{transform:scaleY(1)}76%{transform:scaleY(.4)}80%{transform:scaleY(1)}86%,100%{transform:scaleY(.3)}}
+.arm2{transform-box:fill-box;transform-origin:10% 10%}.gs.on .arm2{animation:arm2 6s ease-in-out infinite}
+@keyframes arm2{0%,50%{transform:rotate(0)}60%{transform:rotate(-25deg)}70%{transform:rotate(-8deg)}80%{transform:rotate(-30deg)}92%,100%{transform:rotate(0)}}
+.walk2{animation:walk2 6s ease-in-out infinite}@keyframes walk2{0%{transform:translateX(-40px)}20%,100%{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gs.on .chalk,.chalk{stroke-dashoffset:0}.ctext,.bub,.say{opacity:1}}
+</style>
+<div class="gs on" data-i="0">
+<svg viewBox="0 0 1600 900" role="img" aria-label="Bombero profesor con gafas frente a la pizarra">
+  <rect width="1600" height="900" fill="#EDE4D3"/><rect y="760" width="1600" height="140" fill="#B98E5F"/><rect y="752" width="1600" height="10" fill="#8B6B4A"/>
+  <rect x="90" y="100" width="940" height="560" rx="10" fill="#8B5E3C"/><rect x="112" y="122" width="896" height="516" rx="4" fill="#24493A"/>
+  <text class="ctext" x="160" y="210" fill="#F4F1E8" font-family="Montserrat,Arial" font-weight="800" font-size="56">Guía técnica</text>
+  <path class="chalk" d="M160 232 H560" stroke="#F4F1E8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text class="ctext t2" x="160" y="320" fill="#F4F1E8" font-family="Inter,Arial" font-weight="600" font-size="40">1. Exposición y luz</text>
+  <text class="ctext t3" x="160" y="390" fill="#F4F1E8" font-family="Inter,Arial" font-weight="600" font-size="40">2. Planos y ángulos</text>
+  <text class="ctext t4" x="160" y="460" fill="#F4F1E8" font-family="Inter,Arial" font-weight="600" font-size="40">3. Composición y movimiento</text>
+  <path class="chalk c2" d="M780 600 L860 530 L940 600 Z" stroke="#FFE08A" stroke-width="5" fill="none"/>
+  <path class="chalk c3" d="M560 612 h200 M580 612 v-26 M740 612 v-26" stroke="#BFE3F7" stroke-width="4" fill="none"/>
+  <rect x="112" y="636" width="896" height="12" fill="#6B4A2E"/><rect x="300" y="628" width="60" height="10" rx="3" fill="#fff"/>
+  <line class="stick" x1="1190" y1="585" x2="900" y2="330" stroke="#6B4A2E" stroke-width="9" stroke-linecap="round"/>
+  <g class="prof"><image href="bombero3d.png" x="1080" y="110" width="465" height="780"/>
+    <g stroke="#1E1E22" stroke-width="5" fill="rgba(200,230,255,.22)"><circle cx="1262.6" cy="260.1" r="23"/><circle cx="1324" cy="257.2" r="23"/></g>
+    <path d="M1285.6 258 q7.5 -6 15.4 -1 M1239.6 258 l-18 -6 M1347 255 l18 -6" stroke="#1E1E22" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="1254" cy="251" r="5" fill="#fff" opacity=".6"/><circle cx="1315" cy="248" r="5" fill="#fff" opacity=".6"/></g>
+  <g class="bub"><rect x="980" y="20" width="520" height="92" rx="46" fill="#fff" stroke="#D7192A" stroke-width="5"/><path d="M1210 108 l20 30 l14 -32z" fill="#fff" stroke="#D7192A" stroke-width="5"/><rect x="1200" y="100" width="50" height="10" fill="#fff"/>
+    <text x="1240" y="78" fill="#14215E" font-family="Montserrat,Arial" font-weight="900" font-style="italic" font-size="40" text-anchor="middle">¡Atención! Hora de clase</text></g>
+</svg>
+<div class="gcap"><small>LECCIÓN 1</small>El bombero profesor te enseña</div></div>
+
+<div class="gs" data-i="1">
+<svg viewBox="0 0 1600 900" role="img" aria-label="Bombero con cámara grabando un reportaje en la estación">
+  <svg x="0" y="0" width="1600" height="900" viewBox="1500 1250 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#fondo"/></svg>
+  <rect width="1600" height="900" fill="#0A1030" opacity=".15"/>
+  <image class="prof" href="logo_chico.png" x="40" y="160" width="610" height="790"/>
+  <g stroke="#fff" stroke-width="6" fill="none"><path d="M700 140 h80 M700 140 v80 M1540 140 h-80 M1540 140 v80 M700 760 h80 M700 760 v-80 M1540 760 h-80 M1540 760 v-80"/></g>
+  <circle class="recd" cx="750" cy="190" r="14" fill="#FF3030"/><text x="775" y="202" fill="#fff" font-family="Montserrat,Arial" font-weight="800" font-size="34">REC</text>
+  <text x="1490" y="202" fill="#fff" font-family="Montserrat,Arial" font-weight="700" font-size="30" text-anchor="end">00:12:34</text>
+  <g stroke="#fff" stroke-width="3" opacity=".8"><line x1="1100" y1="430" x2="1140" y2="430"/><line x1="1120" y1="410" x2="1120" y2="450"/></g>
+  <rect class="flash" width="1600" height="900" fill="#fff"/>
+</svg>
+<div class="gcap"><small>LECCIÓN 2</small>Salimos a hacer reportajes</div></div>
+
+<div class="gs" data-i="2">
+<svg viewBox="0 0 1600 900" role="img" aria-label="Bombera con micrófono entrevistando a un ciudadano">
+  <svg x="0" y="0" width="1600" height="900" viewBox="300 1100 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#fondo"/></svg>
+  <rect width="1600" height="900" fill="#0A1030" opacity=".1"/>
+  <g class="walk2"><g transform="translate(420 900)">
+    <rect x="-80" y="-420" width="160" height="300" rx="60" fill="#3B6FB6"/>
+    <g class="arm2"><rect x="62" y="-400" width="36" height="170" rx="18" fill="#3B6FB6"/><circle cx="80" cy="-226" r="20" fill="#E2A77F"/></g>
+    <rect x="-98" y="-400" width="36" height="170" rx="18" fill="#3B6FB6"/><circle cx="-80" cy="-226" r="20" fill="#E2A77F"/>
+    <rect x="-24" y="-470" width="48" height="60" fill="#D49A74"/>
+    <circle cx="0" cy="-540" r="88" fill="#E8B48F"/><path d="M-90 -560 q10 -90 90 -92 q84 2 92 92 q-30 -46 -92 -40 q-60 -4 -90 40z" fill="#3A2A20"/>
+    <circle cx="-30" cy="-545" r="9" fill="#2A1A10"/><circle cx="30" cy="-545" r="9" fill="#2A1A10"/><circle cx="-27" cy="-548" r="3" fill="#fff"/><circle cx="33" cy="-548" r="3" fill="#fff"/>
+    <path d="M-44 -574 q14 -8 28 0 M16 -574 q14 -8 28 0" stroke="#3A2A20" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse class="mth" cx="0" cy="-495" rx="22" ry="12" fill="#8E3B32"/>
+  </g></g>
+  <image class="prof" href="logo_chica.png" x="960" y="140" width="612" height="834"/>
+  <g class="say a"><rect x="760" y="40" width="660" height="110" rx="24" fill="#fff" stroke="#D7192A" stroke-width="5"/><path d="M1180 146 l20 36 l20 -36z" fill="#fff" stroke="#D7192A" stroke-width="5"/><rect x="1176" y="138" width="50" height="12" fill="#fff"/>
+    <text x="1090" y="110" fill="#14215E" font-family="Montserrat,Arial" font-weight="800" font-size="36" text-anchor="middle">¿Qué haría ante una emergencia?</text></g>
+  <g class="say b"><rect x="120" y="40" width="560" height="110" rx="24" fill="#fff" stroke="#14215E" stroke-width="5"/><path d="M400 146 l20 36 l20 -36z" fill="#fff" stroke="#14215E" stroke-width="5"/><rect x="396" y="138" width="50" height="12" fill="#fff"/>
+    <text x="400" y="110" fill="#14215E" font-family="Montserrat,Arial" font-weight="800" font-size="40" text-anchor="middle">¡Llamaría al 911!</text></g>
+</svg>
+<div class="gcap"><small>LECCIÓN 3</small>Entrevistamos a la comunidad</div></div>
+<div class="gdots" role="group" aria-label="Escenas"><button aria-label="Escena 1: clase" aria-pressed="true" data-i="0"></button><button aria-label="Escena 2: reportaje" aria-pressed="false" data-i="1"></button><button aria-label="Escena 3: entrevista" aria-pressed="false" data-i="2"></button></div>
+<script>
+{const h=document.getElementById('ghero'),S=h.querySelectorAll('.gs'),B=h.querySelectorAll('.gdots button');let i=0,tm;
+const go=k=>{i=k;S.forEach((s,j)=>{s.classList.toggle('on',j===i)});B.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const on=S[i];on.querySelectorAll('.chalk,.ctext,.bub,.say,.mth,.arm2').forEach(e=>{e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''});clearTimeout(tm);tm=setTimeout(()=>go((i+1)%S.length),7500)};
+B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setTimeout(()=>go(1),7500);}
+</script>
+</div>
+
+</div></header>
+<nav aria-label="Categorías"><div class="scroll"><a href="#exposicion">Exposición</a><a href="#iluminacion">Iluminación</a><a href="#luznatural">Luz natural</a><a href="#distancia">Distancia y objetivos</a><a href="#planos">Planos</a><a href="#angulos">Ángulos</a><a href="#composicion">Composición</a><a href="#movimientos">Movimientos</a></div></nav>
+
+<style>
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;font-style:italic}
+.sec .lead{color:var(--mut);max-width:70ch;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card h3{font-size:18px;font-weight:800;padding:14px 16px 10px}
+.ill{position:relative;aspect-ratio:16/9;background:#1a2a4a;overflow:hidden}
+.ill>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card p{margin:0;padding:12px 16px 4px;font-size:14px;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 16px;margin-top:auto}
+.meta span{font-size:12px;font-weight:600;background:color-mix(in srgb,var(--red) 10%,var(--card));color:var(--ink);padding:4px 10px;border-radius:999px}
+.tag{position:absolute;left:8px;top:8px;font:700 11px Montserrat,sans-serif;color:#fff;background:rgba(10,15,40,.72);padding:3px 8px;border-radius:3px}
+.ok{background:#1E7B45!important}.no{background:#B3261E!important}
+.alt{background:var(--card)}
+</style>
+
+<section class="band sec" id="exposicion"><div class="wrap">
+  <h2>Exposición: el triángulo de exposición</h2>
+  <p class="lead">La luz que llega al sensor depende de tres controles. Mueva cada uno y observe el efecto en la imagen: si sube uno, debe bajar otro para mantener la exposición correcta.</p>
+  <style>
+  .sim{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .sim .ill{border-radius:8px}
+  .ctl{display:grid;gap:16px;align-content:start}
+  .ctl label{display:grid;gap:6px;font-weight:700;font-family:Montserrat,sans-serif;font-size:15px}
+  .ctl label span{font:500 13px Inter,sans-serif;color:var(--mut)}
+  .ctl output{float:right;font-variant-numeric:tabular-nums;color:var(--red);font-weight:800}
+  .ctl input{width:100%;accent-color:var(--red);min-height:32px}
+  .meter{height:14px;border-radius:7px;background:linear-gradient(90deg,#1F2A5E,#3A7BD5 35%,#3DBA5A 45% 55%,#F2B632 65%,#F5F5F5);position:relative}
+  .meter i{position:absolute;top:-5px;width:4px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .2s}
+  .mlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+  .verdict{font:800 16px Montserrat,sans-serif}
+  .tri{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:18px}
+  @media(max-width:820px){.sim{grid-template-columns:1fr}}
+  </style>
+  <div class="sim">
+    <div class="ill" id="simbox"><svg id="simsvg" viewBox="1755.5 1535 489 275" role="img" aria-label="Simulación de exposición">
+      <defs><filter id="fApt" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="aptB" stdDeviation="0"/></filter>
+      <filter id="fMot" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="motB" stdDeviation="0 0"/></filter>
+      <filter id="fNoise"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+      <g filter="url(#fApt)"><use href="#fondo"/></g>
+      <g filter="url(#fMot)"><use class="pj" href="#bombero" transform="translate(1900,1550)"/></g>
+      <rect id="noiseR" x="1755.5" y="1535" width="489" height="275" filter="url(#fNoise)" opacity="0" style="mix-blend-mode:overlay"/>
+    </svg></div>
+    <div class="ctl">
+      <label>Apertura (diafragma) <output id="oA"></output><input type="range" id="rA" min="0" max="6" value="2"><span>Número f pequeño = más luz y fondo desenfocado.</span></label>
+      <label>Velocidad de obturación <output id="oS"></output><input type="range" id="rS" min="0" max="5" value="2"><span>Más lenta = más luz, pero si la persona se mueve sale borrosa.</span></label>
+      <label>ISO (sensibilidad) <output id="oI"></output><input type="range" id="rI" min="0" max="6" value="2"><span>ISO alto = más luz, pero más ruido o grano.</span></label>
+      <div><div class="meter"><i id="mI"></i></div><div class="mlab"><span>Subexpuesta</span><span>Correcta</span><span>Sobreexpuesta</span></div></div>
+      <div class="verdict" id="verd"></div>
+    </div>
+  </div>
+  <div class="tri" id="g_tri"></div>
+</div></section>
+
+<section class="band sec alt" id="iluminacion"><div class="wrap">
+  <h2>Iluminación: el triángulo de luz y los esquemas clásicos</h2>
+  <p class="lead">Dónde se coloca la luz cambia el carácter del rostro. Cada ejemplo incluye, en la esquina, la posición de la luz vista desde arriba.</p>
+  <div class="grid" id="g_luz"></div>
+</div></section>
+
+<section class="band sec" id="luznatural"><div class="wrap">
+  <h2>Luz natural en exteriores</h2>
+  <p class="lead">En las visitas técnicas la luz del sol manda. Conocer cómo cambia durante el día ayuda a elegir la hora y la posición.</p>
+  <div class="grid" id="g_nat"></div>
+</div></section>
+
+<section class="band sec alt" id="distancia"><div class="wrap">
+  <h2>Distancia y objetivos (distancia focal)</h2>
+  <p class="lead">Con la misma persona del mismo tamaño en el cuadro, el objetivo cambia cuánto fondo se ve y cómo se ve. Las distancias de cámara para cada plano están en la sección de planos.</p>
+  <div class="grid" id="g_dist"></div>
+</div></section>
+
+<section class="band sec" id="planos"><div class="wrap">
+  <h2>Planos: cuánto muestra el encuadre</h2>
+  <p class="lead">Todos los ejemplos son recortes de la misma escena. La distancia aproximada corresponde a un objetivo normal (50 mm); con zoom de la PTZ se logra lo mismo sin moverla.</p>
+  <div class="grid" id="g_planos"></div>
+</div></section>
+
+<section class="band sec alt" id="angulos"><div class="wrap">
+  <h2>Ángulos de cámara</h2>
+  <p class="lead">La altura e inclinación de la cámara cambian cómo percibe el público a la persona. En la esquina se ve, de perfil, dónde está la cámara.</p>
+  <div class="grid" id="g_ang"></div>
+</div></section>
+
+<section class="band sec" id="composicion"><div class="wrap">
+  <h2>Composición</h2>
+  <p class="lead">Reglas simples que hacen que la imagen se vea ordenada y profesional.</p>
+  <div class="grid" id="g_comp"></div>
+</div></section>
+
+<section class="band sec alt" id="movimientos"><div class="wrap">
+  <h2>Movimientos de cámara</h2>
+  <p class="lead">Las cámaras PTZ hacen paneo (P), inclinación (T) y zoom (Z) a control remoto; los demás movimientos se hacen con la cámara de exteriores.</p>
+  <div class="grid" id="g_mov"></div>
+</div></section>
+
+<footer style="background:var(--navy);color:#C9D0EA;text-align:center;padding:28px 16px;font-size:14px"><b style="color:#fff">Guía técnica · Bomberos en Acción</b> · Benemérito Cuerpo de Bomberos de Santo Domingo · Elaborado por <b style="color:#fff">Lic. Pablo Albán</b><br><a href="index.html" style="color:var(--yel)">← Volver a la propuesta</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let uid=0;
+const card=(name,ill,desc,meta=[])=>'<article class="card"><h3>'+esc(name)+'</h3><div class="ill">'+ill+'</div><p>'+esc(desc)+'</p>'+(meta.length?'<div class="meta">'+meta.map(m=>'<span>'+esc(m)+'</span>').join('')+'</div>':'')+'</article>';
+const crop=(x,y,h,extra='',lbl)=>{const w=h*16/9;return '<svg viewBox="'+x+' '+y+' '+w+' '+h+'" role="img" aria-label="'+esc(lbl||'Ejemplo')+'"><use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/>'+extra+'</svg>'};
+const cropC=(cx,y,h,extra,lbl)=>crop(cx-h*16/9/2,y,h,extra,lbl);
+const tag=(t,cls='')=>'<span class="tag '+cls+'">'+esc(t)+'</span>';
+
+/* ---------- Simulador de exposición ---------- */
+const AP=[1.8,2.8,4,5.6,8,11,16],SH=[30,60,125,250,500,1000],IS=[100,200,400,800,1600,3200,6400];
+function sim(){const a=AP[$('#rA').value],s=SH[$('#rS').value],i=IS[$('#rI').value];
+ $('#oA').textContent='f/'+a;$('#oS').textContent='1/'+s;$('#oI').textContent='ISO '+i;
+ const ev=Math.log2(16/(a*a))+Math.log2(125/s)+Math.log2(i/400);
+ const b=Math.max(.25,Math.min(2.6,Math.pow(2,ev*.55)));
+ $('#simsvg').style.filter='brightness('+b.toFixed(2)+') contrast('+(ev>1.5?.8:1)+')';
+ $('#aptB').setAttribute('stdDeviation',(Math.max(0,(8-a))*0.75).toFixed(2));
+ $('#motB').setAttribute('stdDeviation',((1000/s-1)*0.12).toFixed(1)+' 0');
+ $('#noiseR').setAttribute('opacity',(Math.max(0,Math.log2(i/100))*0.07).toFixed(2));
+ const pos=Math.max(0,Math.min(100,50+ev*12));$('#mI').style.left=pos+'%';
+ $('#verd').textContent=Math.abs(ev)<.6?'Exposición correcta':ev<0?'Imagen oscura: abra el diafragma, baje la velocidad o suba el ISO':'Imagen quemada: cierre el diafragma, suba la velocidad o baje el ISO';
+ $('#verd').style.color=Math.abs(ev)<.6?'#1E7B45':'var(--red)'}
+['#rA','#rS','#rI'].forEach(id=>$(id).addEventListener('input',sim));sim();
+
+const PM=[2000,1535,245];
+const triI=(f,lbl)=>'<svg viewBox="1755.5 1535 489 275" role="img" aria-label="'+esc(lbl)+'" style="filter:'+(f.css||'none')+'"><defs>'+(f.defs||'')+'</defs>'+f.body+'</svg>';
+$('#g_tri').innerHTML=[
+ card('Apertura (diafragma)',triI({defs:'<filter id="tA"><feGaussianBlur stdDeviation="5"/></filter>',body:'<g filter="url(#tA)"><use href="#fondo"/></g><use href="#bombero" transform="translate(1900,1550)"/>'},'Fondo desenfocado')+tag('f/1.8 · fondo desenfocado'),'Es la abertura del objetivo. f/1.8 deja pasar mucha luz y separa a la persona del fondo; f/11 deja pasar poca y mantiene todo nítido.',['Entrevistas: f/2.8–f/4','Paisajes y grupos: f/8–f/11']),
+ card('Velocidad de obturación',triI({defs:'<filter id="tS" x="-50%" width="200%"><feGaussianBlur stdDeviation="4 0"/></filter>',body:'<use href="#fondo"/><g filter="url(#tS)"><use href="#bombero" transform="translate(1900,1550)"/></g>'},'Persona movida')+tag('1/30 · la persona en movimiento sale movida'),'Es el tiempo que el sensor recibe luz. Rápida (1/500) congela la acción; lenta (1/30) deja estelas si la persona se mueve.',['Video: el doble de los fps (1/60 a 30 fps)','Acción: 1/500 o más']),
+ card('ISO (sensibilidad)',triI({css:'brightness(1.05)',defs:'<filter id="tI"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="5"/><feColorMatrix type="saturate" values="0"/></filter>',body:'<use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/><rect x="1755.5" y="1535" width="489" height="275" filter="url(#tI)" opacity=".38" style="mix-blend-mode:overlay"/>'},'Imagen con grano')+tag('ISO 6400 · aparece el grano'),'Amplifica la señal del sensor. Úselo como último recurso: a más ISO, más ruido. Primero agregue luz.',['Set con LED: ISO 100–400','Interiores oscuros: hasta ISO 1600'])
+].join('');
+
+/* ---------- Iluminación (retratos) ---------- */
+const HEAD='-40 -5 267 150';
+function topDiag(lights){return '<svg viewBox="0 0 100 70" style="position:absolute;right:6px;bottom:6px;width:30%;height:auto;background:rgba(10,15,40,.78);border-radius:6px" aria-hidden="true"><circle cx="50" cy="36" r="8" fill="#E8B48F"/><path d="M44 30 Q50 24 56 30" fill="#C62828"/><rect x="45" y="58" width="10" height="7" fill="#ccc"/><path d="M47 58 L50 52 L53 58" fill="#ccc"/>'+lights.map(([x,y,c])=>'<g><circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+(c||'#FFD34D')+'"/><path d="M'+x+' '+y+' L50 36" stroke="'+(c||'#FFD34D')+'" stroke-width="1" stroke-dasharray="2 2"/></g>').join('')+'</svg>'}
+function portrait(overlay,defs='',bg='#2A3148',glow=0){const id='p'+(++uid);return '<svg viewBox="'+HEAD+'" role="img" aria-label="Retrato" style="background:'+bg+'"><defs><mask id="c'+id+'" maskUnits="userSpaceOnUse" x="-60" y="-20" width="320" height="200"><use href="#bombero" filter="url(#fWhite)"/></mask>'+defs.replace(/ID/g,id)+'</defs><rect x="-60" y="-20" width="320" height="200" fill="'+bg+'"/>'+(glow?'<use href="#bombero" filter="url(#fGlow)" opacity="'+glow+'"/>':'')+'<use class="pj" href="#bombero"/><g mask="url(#c'+id+')">'+overlay.replace(/ID/g,id)+'</g></svg>'}
+const sh='rgba(10,10,25,';
+$('#g_luz').innerHTML=[
+ card('Triángulo de luz (tres puntos)','<svg viewBox="0 0 320 180" role="img" aria-label="Esquema de iluminación de tres puntos visto desde arriba" style="background:#1B2340"><path d="M70 60 L250 60 L160 150 Z" fill="rgba(255,211,77,.10)" stroke="#FFD34D" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="160" cy="85" r="16" fill="#E8B48F"/><path d="M146 78 Q160 64 174 78" fill="#C62828"/><text x="160" y="118" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">persona</text><g fill="#FFD34D"><rect x="58" y="48" width="24" height="18" rx="3"/><rect x="238" y="48" width="24" height="18" rx="3" opacity=".7"/><rect x="148" y="16" width="24" height="16" rx="3" opacity=".9"/></g><g fill="#fff" font-family="Montserrat" font-weight="700" font-size="11" text-anchor="middle"><text x="70" y="40">1 · PRINCIPAL</text><text x="250" y="40">2 · RELLENO</text><text x="160" y="12">3 · CONTRALUZ</text></g><rect x="148" y="150" width="24" height="16" rx="3" fill="#ccc"/><path d="M152 150 L160 140 L168 150" fill="#ccc"/><text x="160" y="178" fill="#fff" font-size="10" text-anchor="middle" font-family="Inter">cámara</text></svg>','La base del set: luz principal a 45° de un lado, relleno más suave del otro lado y contraluz detrás para separar a la persona del fondo.',['Set del programa','3 paneles LED']),
+ card('Resultado de tres puntos',portrait('<rect x="-60" y="-20" width="152" height="200" fill="'+sh+'.22)"/>','','#2A3148',.5)+topDiag([[18,18],[82,18,'#FFE7A0'],[50,6,'#FFF']]),'Rostro bien iluminado con sombras suaves de un lado y un borde de luz que lo despega del fondo. Es el esquema para entrevistas.',['Conductores e invitados']),
+ card('Luz dura',portrait('<rect x="-60" y="-20" width="152" height="200" fill="'+sh+'.62)"/>')+topDiag([[10,36]]),'Fuente pequeña o directa (sol, foco sin difusor): sombras con borde marcado y mucho contraste. Da dramatismo.',['Dramatizaciones']),
+ card('Luz suave',portrait('<rect x="-60" y="-20" width="152" height="200" fill="'+sh+'.45)" filter="url(#fSoft)"/>')+topDiag([[10,30],[10,44]]),'Fuente grande o difusa (softbox, día nublado): la sombra se degrada poco a poco. Favorece a cualquier rostro.',['Entrevistas','Retratos']),
+ card('Lateral (split)',portrait('<rect x="-60" y="-20" width="152" height="200" fill="'+sh+'.8)"/>')+topDiag([[90,36]]),'La luz llega a 90°: ilumina solo una mitad del rostro. Transmite misterio o conflicto; úsela con intención.',['Momentos de tensión']),
+ card('Rembrandt',portrait('<path d="M-60 -20 H92.5 V180 H-60 Z M64 93 L82 93 L78 108 Z" fill-rule="evenodd" fill="'+sh+'.7)"/>')+topDiag([[84,16]]),'Luz a 45° y algo elevada: el lado en sombra muestra un pequeño triángulo de luz bajo el ojo. Clásico y elegante.',['Retratos de fundadores']),
+ card('Mariposa',portrait('<path d="M86 102 Q92.5 108 99 102 Q92.5 106 86 102 Z" fill="'+sh+'.55)"/><path d="M70 118 Q92.5 128 115 118 L115 132 L70 132 Z" fill="'+sh+'.4)"/>')+topDiag([[50,58,'#FFD34D'],[50,62]]),'Luz frontal y alta: deja una sombra pequeña con forma de mariposa bajo la nariz. Rostro uniforme y luminoso.',['Presentadores']),
+ card('Contraluz',portrait('<rect x="-60" y="-20" width="320" height="200" fill="'+sh+'.62)"/>','','#E9EEF8',1)+topDiag([[50,4,'#FFF']]),'La luz viene de detrás: el rostro queda oscuro y aparece un borde brillante. Sirve para siluetas o para separar del fondo.',['Siluetas','Separación del fondo'])
+].join('');
+
+/* ---------- Luz natural ---------- */
+const PG=[2000,1250,900];
+const natI=(css,extra,lbl)=>'<svg viewBox="1200 1250 1600 900" role="img" aria-label="'+esc(lbl)+'" style="filter:'+css+'"><use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/>'+extra+'</svg>';
+$('#g_nat').innerHTML=[
+ card('Hora dorada',natI('saturate(1.15)','<rect x="1200" y="1250" width="1600" height="900" fill="#FF9A3C" opacity=".28" style="mix-blend-mode:multiply"/><ellipse cx="2260" cy="2005" rx="300" ry="16" fill="rgba(40,20,10,.35)"/>','Luz cálida de la tarde')+tag('6:00–7:00 · 17:30–18:30'),'La primera y última hora de sol: luz cálida, suave y de lado, con sombras largas. La más favorecedora para exteriores.',['Reportajes','Tomas de apertura']),
+ card('Mediodía',natI('contrast(1.25) saturate(1.1) brightness(1.08)','<ellipse cx="2000" cy="2002" rx="70" ry="10" fill="rgba(0,0,0,.55)"/>','Sol del mediodía')+tag('11:00–14:00'),'Sol alto y duro: sombras cortas y negras, ojos oscuros bajo el casco. Busque sombra o use un reflector para rellenar.',['Evitar si es posible']),
+ card('Día nublado',natI('saturate(.65) contrast(.85) brightness(.97)','<rect x="1200" y="1250" width="1600" height="900" fill="#C8CFD8" opacity=".22"/>','Luz de día nublado')+tag('Luz difusa'),'Las nubes actúan como un gran difusor: luz suave y pareja, ideal para entrevistas en exteriores. Suba un poco la saturación en edición.',['Entrevistas en exteriores']),
+ card('Contraluz natural',natI('brightness(1.1)','<use href="#bombero" transform="translate(1900,1550)" filter="url(#fSilu)"/><rect x="1200" y="1250" width="1600" height="900" fill="#FFFBEA" opacity=".25"/>','Contraluz con sol de frente')+tag('Sol detrás de la persona'),'Si el sol está detrás de la persona, la cámara la deja oscura. Mida la luz sobre el rostro o cambie de posición para tener el sol a un costado.',['Corregir con reflector']),
+ card('Noche y luz artificial',natI('brightness(.9)','<rect x="1200" y="1250" width="1600" height="900" fill="#0B1640" opacity=".72"/><ellipse cx="2000" cy="1780" rx="260" ry="300" fill="#FFC27A" opacity=".28" style="mix-blend-mode:screen" filter="url(#fSoft2)"/>','Escena nocturna con foco')+tag('Emergencias nocturnas'),'Con poca luz suba el ISO con moderación y use un panel LED en la cámara. Las luces del vehículo pueden servir de ambiente.',['ISO 800–1600','Panel LED portátil'])
+].join('');
+
+/* ---------- Distancia focal ---------- */
+const focI=(s,blur,lbl)=>{const id='f'+(++uid);return '<svg viewBox="1755.5 1535 489 275" role="img" aria-label="'+esc(lbl)+'"><defs><filter id="'+id+'"><feGaussianBlur stdDeviation="'+blur+'"/></filter></defs><g filter="url(#'+id+')"><g transform="translate(2000 1810) scale('+s+') translate(-2000 -1810)"><use href="#fondo"/></g></g><use class="pj" href="#bombero" transform="translate(1900,1550)"/></svg>'};
+$('#g_dist').innerHTML=[
+ card('Gran angular (16–24 mm)',focI(.45,0,'Gran angular')+tag('Mucho fondo, cámara cerca'),'Abarca mucho espacio y exagera la distancia: el fondo se ve pequeño y lejano. Ideal para mostrar instalaciones; cerca de un rostro lo deforma.',['Estaciones','Espacios pequeños']),
+ card('Normal (35–50 mm)',focI(1,1,'Normal')+tag('Como lo ve el ojo'),'Perspectiva parecida a la del ojo humano. Proporciones naturales para planos medios y reportajes.',['Uso general']),
+ card('Teleobjetivo (85–200 mm)',focI(2.3,4,'Teleobjetivo')+tag('Fondo cercano y desenfocado'),'Desde lejos, acerca a la persona y comprime el fondo, que se ve grande y borroso. El más favorecedor para rostros.',['Entrevistas','Eventos sin interferir']),
+ card('Distancia y desenfoque',focI(1,6,'Fondo lejano desenfocado')+tag('Persona lejos del fondo'),'Para separar a la persona del fondo: aléjela de la pared (2 m o más), acerque la cámara o use zoom, y abra el diafragma.',['Regla: 2 m entre persona y fondo'])
+].join('');
+
+/* ---------- Planos ---------- */
+const P=[
+ ['Gran plano general',[0,0,2250],'Muestra todo el entorno; la persona es pequeña. Sitúa al espectador: dónde ocurre la acción.',['Distancia: 30 m o más','Apertura de reportajes']],
+ ['Plano general',[2000,1250,900],'La persona completa con buena parte del lugar. Relaciona a la persona con su entorno.',['Distancia: 8–15 m','Inicio de visitas técnicas']],
+ ['Plano entero',[2000,1525,500],'De la cabeza a los pies, justo con margen. Muestra la vestimenta y la postura completas.',['Distancia: 4–6 m','Mostrar el equipo de protección']],
+ ['Plano americano',[2000,1530,370],'Corta por las rodillas o justo encima. Útil cuando la persona se mueve o hace una demostración.',['Distancia: 3–4 m','Demostraciones']],
+ ['Plano medio',[2000,1535,275],'Corta por la cintura. Es el plano de conversación: muestra gestos de manos y expresión.',['Distancia: 2–3 m','Conductores']],
+ ['Plano medio corto',[2000,1540,205],'Corta por el pecho, bajo las axilas. Más cercano y personal que el plano medio.',['Distancia: 1,5–2 m','Entrevistas']],
+ ['Primer plano',[2000,1543,165],'Cabeza y hombros. Centra la atención en la expresión y la emoción de quien habla.',['Distancia: 1–1,5 m','Testimonios']],
+ ['Primerísimo primer plano',[1992,1612,62],'Solo el rostro, de la frente al mentón. Máxima intensidad emocional; úselo pocas veces.',['Distancia: 0,5–0,8 m','Momentos clave']],
+ ['Plano detalle',[1953,1733,48],'Un objeto o parte pequeña: aquí, el manómetro del equipo de respiración. Explica cómo funciona algo.',['Distancia: 0,3–0,5 m','Pasos de una técnica']]
+];
+$('#g_planos').innerHTML=P.map(([n,[cx,y,h],d,m])=>card(n,(h===2250?crop(0,0,2250,'',n):cropC(cx,y,h,'',n)),d,m)).join('');
+
+/* ---------- Ángulos ---------- */
+function side(ang){/* ang: grados de la cámara sobre la horizontal (positivo = arriba) */const r=ang*Math.PI/180,cx=66-34*Math.cos(r),cy=36-30*Math.sin(r);
+ return '<svg viewBox="0 0 100 70" style="position:absolute;right:6px;bottom:6px;width:30%;height:auto;background:rgba(10,15,40,.78);border-radius:6px" aria-hidden="true"><line x1="4" y1="64" x2="96" y2="64" stroke="#8892B0"/><circle cx="66" cy="22" r="5" fill="#E8B48F"/><path d="M61 19 Q66 13 71 19" fill="#C62828"/><path d="M66 27 L66 50 M66 50 L61 63 M66 50 L71 63 M66 32 L58 42 M66 32 L74 42" stroke="#E2C27A" stroke-width="3" stroke-linecap="round"/><g transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+(-ang)+')"><rect x="-7" y="-4" width="12" height="8" rx="1.5" fill="#fff"/><path d="M5 -3 L9 -5 L9 5 L5 3Z" fill="#fff"/></g><line x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="66" y2="36" stroke="#FFD34D" stroke-dasharray="3 2"/></svg>'}
+const angI=(tr,bg,lbl)=>'<div style="position:absolute;inset:0;background:'+bg+';perspective:350px;display:flex;align-items:center;justify-content:center;overflow:hidden"><svg viewBox="-60 -20 320 490" style="height:100%;width:auto;transform:'+tr+';transform-origin:50% 50%" role="img" aria-label="'+esc(lbl)+'"><use class="pj" href="#bombero"/></svg></div>';
+const wall='linear-gradient(#E9E1D3 0 62%,#9AA3AE 62%)',sky='linear-gradient(#7FB2E5,#CFE6FA)';
+$('#g_ang').innerHTML=[
+ card('Normal (a la altura de los ojos)',angI('none',wall,'Ángulo normal')+side(0),'La cámara a la altura de los ojos: mirada neutral y de igual a igual. Es el ángulo por defecto de las entrevistas.',['Entrevistas','Conducción']),
+ card('Picado',angI('rotateX(-36deg)','linear-gradient(#D9CFBF 0 18%,#9AA3AE 18%)','Picado')+side(32),'Cámara arriba mirando hacia abajo: la persona se ve más pequeña o vulnerable. Útil para mostrar una maniobra en el suelo.',['Víctima en simulacro','Maniobras en el piso']),
+ card('Contrapicado',angI('rotateX(36deg)',sky,'Contrapicado')+side(-32),'Cámara abajo mirando hacia arriba: la persona se ve grande, fuerte y heroica.',['Presentación de bomberos','Vehículos']),
+ card('Cenital','<svg viewBox="0 0 320 180" role="img" aria-label="Vista cenital de un bombero" style="background:#9AA3AE"><use href="#cenital"/></svg>'+side(88),'Cámara justo encima, a 90°. Muestra la distribución de un espacio o una maniobra con mucha claridad.',['RCP con maniquí','Mapas y maquetas']),
+ card('Nadir',angI('rotateX(64deg)',sky,'Nadir')+side(-80),'Cámara en el suelo apuntando casi vertical hacia arriba. Muy impactante y poco común; úselo para un efecto especial.',['Escaleras','Toma de apertura']),
+ card('Holandés (inclinado)',angI('rotate(-14deg)',wall,'Plano holandés')+side(0),'La cámara se inclina sobre su eje y el horizonte queda torcido. Transmite inestabilidad o tensión.',['Dramatizaciones de emergencia']),
+ card('Sobre el hombro','<svg viewBox="1840 1540 320 180" role="img" aria-label="Plano sobre el hombro"><use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/><ellipse cx="1868" cy="1720" rx="70" ry="95" fill="#1B2236"/><circle cx="1880" cy="1612" r="40" fill="#2A2A30"/></svg>','Se encuadra a quien habla por encima del hombro de quien escucha. Ubica a ambas personas en la conversación.',['Entrevista doble','Conversatorios'])
+].join('');
+
+/* ---------- Composición ---------- */
+const grid3=(x,y,w,h)=>{let g='';for(let i=1;i<3;i++){g+='<line x1="'+(x+w*i/3)+'" y1="'+y+'" x2="'+(x+w*i/3)+'" y2="'+(y+h)+'" stroke="#FFD34D" stroke-width="'+(w/400)+'"/><line x1="'+x+'" y1="'+(y+h*i/3)+'" x2="'+(x+w)+'" y2="'+(y+h*i/3)+'" stroke="#FFD34D" stroke-width="'+(w/400)+'"/>'}return g};
+const thirds=()=>{const h=275,w=h*16/9,x=2000-w*2/3,y=1535;return '<svg viewBox="'+x+' '+y+' '+w+' '+h+'" role="img" aria-label="Regla de tercios"><use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/>'+grid3(x,y,w,h)+'</svg>'};
+const two=(a,b)=>'<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#0A0F26"><div style="position:relative">'+a+'</div><div style="position:relative">'+b+'</div></div>';
+const half=(cx,y,h,t,cls)=>{const w=h*8/9;return '<svg viewBox="'+(cx-w/2)+' '+y+' '+w+' '+h+'" style="position:absolute;inset:0;width:100%;height:100%"><use href="#fondo"/><use class="pj" href="#bombero" transform="translate(1900,1550)"/></svg>'+tag(t,cls)};
+$('#g_comp').innerHTML=[
+ card('Regla de tercios',thirds(),'Divida el cuadro en tres partes iguales a lo ancho y a lo alto. Ubique a la persona sobre una línea vertical y los ojos cerca de la línea superior.',['Active la cuadrícula en la cámara']),
+ card('Aire sobre la cabeza',two(half(2000,1528,275,'Correcto','ok'),half(2000,1420,275,'Demasiado aire','no')),'Deje un margen pequeño entre la cabeza y el borde superior. Mucho espacio vacío arriba hace que la persona parezca hundida.',['Margen: 5–10 % del alto']),
+ card('Cortes en articulaciones',two(half(2000,1540,300,'Correcto','ok'),half(2000,1545,346,'Corta en la rodilla','no')),'No corte el encuadre justo en rodillas, codos o tobillos: se ve como un error. Corte un poco por encima o por debajo.',['Planos medio y americano']),
+ card('Horizonte nivelado',two('<div style="position:absolute;inset:0;overflow:hidden">'+crop(1200,1250,900,'','Horizonte recto').replace('<svg ','<svg style="position:absolute;inset:0;width:100%;height:100%" ')+'</div>'+tag('Nivelado','ok'),'<div style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;inset:-18%;transform:rotate(5deg)">'+crop(1200,1250,900,'','Horizonte torcido').replace('<svg ','<svg style="position:absolute;inset:0;width:100%;height:100%" ')+'</div></div>'+tag('Torcido sin intención','no')),'Use el nivel de la cámara o del trípode. Un horizonte torcido sin intención distrae al público.',['Nivel de burbuja del trípode'])
+].join('');
+
+/* ---------- Movimientos ---------- */
+const movI=(svg,lbl)=>'<svg viewBox="0 0 320 180" role="img" aria-label="'+esc(lbl)+'" style="background:#1B2340"><defs><marker id="ar'+(++uid)+'" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#FFD34D"/></marker></defs>'+svg.replace(/MK/g,'url(#ar'+uid+')')+'</svg>';
+const cam='<g><rect x="-22" y="-14" width="36" height="28" rx="5" fill="#E6E6EA"/><path d="M14 -10 L28 -16 L28 16 L14 10Z" fill="#E6E6EA"/><circle cx="-6" cy="0" r="7" fill="#1B2340"/></g>';
+const ptz='<g><rect x="-20" y="18" width="40" height="10" rx="3" fill="#E6E6EA"/><rect x="-8" y="8" width="16" height="12" fill="#C9CED8"/><circle r="20" fill="#E6E6EA"/><circle r="10" fill="#1B2340"/><circle r="5" fill="#3B5BA8"/></g>';
+$('#g_mov').innerHTML=[
+ card('Paneo (pan)',movI('<g transform="translate(160 95)">'+ptz+'</g><path d="M95 60 Q160 25 225 60" fill="none" stroke="#FFD34D" stroke-width="4" marker-start="MK" marker-end="MK"/>','Paneo'),'Giro horizontal sobre el eje, de izquierda a derecha o al revés. Sirve para seguir a alguien o recorrer un lugar.',['PTZ: P','Lento y constante']),
+ card('Inclinación (tilt)',movI('<g transform="translate(160 95)">'+ptz+'</g><path d="M230 40 Q260 95 230 150" fill="none" stroke="#FFD34D" stroke-width="4" marker-start="MK" marker-end="MK"/>','Inclinación'),'Giro vertical: de arriba abajo o al revés. Ideal para revelar a una persona de los pies a la cabeza o la altura de una escalera.',['PTZ: T']),
+ card('Zoom',movI('<g transform="translate(70 95)">'+cam+'</g><rect x="150" y="45" width="140" height="100" fill="none" stroke="#8892B0" stroke-width="2"/><rect x="190" y="72" width="60" height="46" fill="none" stroke="#FFD34D" stroke-width="3"/><path d="M160 55 L186 70 M280 55 L254 70 M160 135 L186 120 M280 135 L254 120" stroke="#FFD34D" stroke-width="2" marker-end="MK"/>','Zoom'),'Cambia la distancia focal sin mover la cámara: acerca o aleja la imagen. Prefiera hacerlo entre tomas y no durante la frase.',['PTZ: Z','Usar posiciones guardadas']),
+ card('Travelling',movI('<line x1="40" y1="140" x2="280" y2="140" stroke="#8892B0" stroke-width="4" stroke-dasharray="10 6"/><g transform="translate(110 112)">'+cam+'</g><path d="M150 100 L250 100" stroke="#FFD34D" stroke-width="4" marker-end="MK"/>','Travelling'),'La cámara se desplaza de lado acompañando a la persona, sobre un riel o con estabilizador.',['Recorridos en la estación']),
+ card('Dolly (acercamiento)',movI('<circle cx="270" cy="95" r="16" fill="#E8B48F"/><path d="M256 86 Q270 72 284 86" fill="#C62828"/><g transform="translate(90 95)">'+cam+'</g><path d="M135 95 L230 95" stroke="#FFD34D" stroke-width="4" marker-end="MK"/>','Dolly'),'La cámara avanza o retrocede físicamente hacia la persona. Se siente más natural que el zoom porque cambia la perspectiva.',['Con gimbal o carro']),
+ card('Seguimiento automático',movI('<g transform="translate(90 95)">'+ptz+'</g><circle cx="230" cy="80" r="14" fill="#E8B48F"/><path d="M218 72 Q230 60 242 72" fill="#C62828"/><rect x="205" y="55" width="50" height="60" fill="none" stroke="#3DBA5A" stroke-width="3"/><path d="M230 140 L280 140" stroke="#FFD34D" stroke-width="4" marker-end="MK"/>','Seguimiento automático'),'Las PTZ con inteligencia artificial siguen a la persona sola mientras se mueve. Útil en demostraciones con un solo operador.',['Función de la PTZ'])
+].join('');
+}
+</script>
+</body>
+</html>
